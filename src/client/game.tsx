@@ -1,10 +1,6 @@
 import "./index.css";
 import { StrictMode, useCallback, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-
-import { useCallback, useEffect, useState } from "react";
-import "./App.css";
-
 type Cell = { row: number; col: number };
 
 const LOGICAL_SIZE = 3;
@@ -88,8 +84,9 @@ function findPath(grid: boolean[][], start: Cell, goal: Cell): Cell[] {
   let cursor: string | null = goalKey;
 
   while (cursor !== null) {
-    const [row, col] = cursor.split(":").map(Number);
-    path.push({ row, col });
+    const parts = cursor.split(":");
+    const row = Number(parts[0]);
+    const col = Number(parts[1]);    path.push({ row, col });
     cursor = previous.get(cursor) ?? null;
   }
 
